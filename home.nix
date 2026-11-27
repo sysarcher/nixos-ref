@@ -143,19 +143,12 @@ in
     # "deepseek", baseUrl https://api.deepseek.com and the model deepseek-flash.
     runtimePlugins = [ "deepseek" ];
 
-    # Same key hermes uses. A file-backed environment value is read by the
-    # generated gateway wrapper at runtime, and the wrapper strips a leading
-    # "KEY=" prefix, so pointing straight at hermes.env yields the bare key and
-    # keeps the secret out of the world-readable Nix store.
-    # NOTE: that strip only works while hermes.env holds a single
-    # DEEPSEEK_API_KEY=... line; a second variable there would corrupt this value.
-    environment.DEEPSEEK_API_KEY = "/home/taimoor/.config/hermes/hermes.env";
-
-    # Gateway auth token: held in openclaw's own local secret store (mutable
-    # SQLite state, seeded with `openclaw secrets store set ... --value-file`).
-    # Referencing it by source = "store" means BOTH the gateway and every CLI
-    # command path (tui, health, doctor) resolve it locally -- unlike an
-    # "env" SecretRef, which only resolves where the env var happens to be set.
+    # Gateway auth token and the DeepSeek key: both held in openclaw's own local
+    # secret store (mutable SQLite state, seeded with `openclaw secrets store set
+    # ... --value-file`). Referencing them by source = "store" means BOTH the
+    # gateway and every CLI command path (tui, health, doctor, models list)
+    # resolve them locally -- unlike an "env" SecretRef, which only resolves where
+    # the env var happens to be set.
     # No secret value enters the Nix store or git.
     config = {
       # Same model hermes runs: deepseek-flash (DeepSeek V4.1 Flash).
@@ -173,7 +166,7 @@ in
       };
 
       models.providers.deepseek.apiKey = {
-        source = "env";
+        source = "store";
         provider = "default";
         id = "DEEPSEEK_API_KEY";
       };
