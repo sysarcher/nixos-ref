@@ -1,10 +1,12 @@
-{ config, pkgs, unstable, hermes, nix-openclaw, ... }:
+{ config, pkgs, unstable, hermes, nix-openclaw, herdr, ... }:
 
 let
   unstablePkgs = import unstable {
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
   };
+  # Herdr TUI from the pinned upstream flake (v0.9.5), not nixpkgs.
+  herdrTui = herdr.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   imports = [
@@ -45,6 +47,11 @@ in
     gws
     unstablePkgs.opencode-desktop
     unstablePkgs.zeroclaw
+    # Herdr: TUI from the pinned v0.9.5 flake, desktop app + runtime (hc) from
+    # unstable. The desktop app is a client of herdr-core; it doesn't use the TUI.
+    herdrTui
+    unstablePkgs.herdr-desktop
+    unstablePkgs.herdr-core
   ];
 
   home.sessionVariables = {

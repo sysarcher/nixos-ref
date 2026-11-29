@@ -7,11 +7,12 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      # No release-26.11 branch upstream yet; master tracks the 26.11 era.
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -26,9 +27,16 @@
     nix-openclaw = {
       url = "github:openclaw/nix-openclaw";
     };
+
+    # Herdr TUI, built from source at a pinned release tag. Kept on its own
+    # nixpkgs/rust-overlay pins (no `follows`): the upstream flake needs the
+    # toolchain revisions it ships rust-toolchain.toml against.
+    herdr = {
+      url = "github:herdrdev/herdr/v0.9.5";
+    };
   };
 
-  outputs = { self, nixpkgs, unstable, home-manager, flox, hermes, nix-openclaw, ... }:
+  outputs = { self, nixpkgs, unstable, home-manager, flox, hermes, nix-openclaw, herdr, ... }:
   let
     system = "x86_64-linux";
     hermesAgent = hermes.packages.${system}.default;
@@ -77,7 +85,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit unstable hermes nix-openclaw; };
+          home-manager.extraSpecialArgs = { inherit unstable hermes nix-openclaw herdr; };
           home-manager.users.taimoor = import ./home.nix;
         }
       ];
