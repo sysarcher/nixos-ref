@@ -46,6 +46,11 @@ in
     bc
     gws
     unstablePkgs.opencode-desktop
+    # opencode CLI (the terminal agent) alongside the desktop app above; both
+    # 2.3.0 in this pin.
+    unstablePkgs.opencode
+    # pi coding agent (nixpkgs attr pi-coding-agent, binary is `pi`).
+    unstablePkgs.pi-coding-agent
     unstablePkgs.zeroclaw
     # Herdr: TUI from the pinned v0.9.5 flake, desktop app + runtime (hc) from
     # unstable. The desktop app is a client of herdr-core; it doesn't use the TUI.
