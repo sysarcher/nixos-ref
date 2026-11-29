@@ -61,6 +61,9 @@
   # Programs
   programs.firefox.enable = true;
   programs.zsh.enable = true;
+  # Pin management for the flake: `tack look` / `tack update` instead of
+  # `nix flake update`. Inputs live in .tack/pins.toml at the repo root.
+  programs.tack.enable = true;
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = [ pkgs.gcc ];
 
