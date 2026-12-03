@@ -3,9 +3,9 @@
     "type": "github",
     "owner": "flox",
     "repo": "flox",
-    "rev": "d36bc57bdcf6a39abaa963fef0dc714c5f530b01",
-    "narHash": "sha256-BoaEscNoz1+TxkrXBwHP9VqDZNTz+0O11ns3eS+r0CA=",
-    "lastModified": 1794584152
+    "rev": "719b01bbf578b967bdba0525872093601dba8fc6",
+    "narHash": "sha256-2/cgsxPrSNlWGd0Cduk3WCUR7aM3rLHjO5/juSoif4k=",
+    "lastModified": 1795800231
   },
   "herdr": {
     "type": "github",
