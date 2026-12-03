@@ -35,7 +35,7 @@ url = "github:herdrdev/herdr/v0.9.5"
 url = "github:NousResearch/hermes-agent"
 
 [inputs.home-manager]
-url = "github:nix-community/home-manager/master"
+url = "github:nix-community/home-manager/release-26.11"
 
 [inputs.home-manager.follows]
 nixpkgs = "nixpkgs"
