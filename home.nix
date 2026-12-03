@@ -118,9 +118,15 @@ in
 
   services.hermes-agent = {
     enable = true;
+    # Default model: Wideband, a custom OpenAI-compatible endpoint. Hermes's
+    # documented custom-endpoint shape is provider "custom" + base_url +
+    # default; key_env names the variable holding the key, which lives only in
+    # ~/.hermes/.env, so no secret value lands in config.yaml or the Nix store.
     settings.model = {
-      provider = "deepseek";
-      default = "deepseek-flash";
+      provider = "custom";
+      default = "deepseek-v4.1-flash";
+      base_url = "https://wideband.dev/v1";
+      key_env = "WIDEBAND_API_KEY";
     };
     environmentFiles = [ "/home/taimoor/.config/hermes/hermes.env" ];
   };
@@ -163,8 +169,10 @@ in
     # the env var happens to be set.
     # No secret value enters the Nix store or git.
     config = {
-      # Same model hermes runs: deepseek-flash (DeepSeek V4.1 Flash).
-      agents.defaults.model = "deepseek/deepseek-flash";
+      # Default model: the Wideband-hosted endpoint, registered below as the
+      # custom provider "wideband". Model refs are provider/model, so this
+      # selects wideband's deepseek-v4.1-flash row.
+      agents.defaults.model = "wideband/deepseek-v4.1-flash";
 
       # A fixed token keeps CLI/app pairing stable across gateway restarts.
       # Without it openclaw mints a throwaway runtime token on every start.
@@ -174,6 +182,32 @@ in
           source = "store";
           provider = "default";
           id = "OPENCLAW_GATEWAY_TOKEN";
+        };
+      };
+
+      # Wideband: custom OpenAI-compatible endpoint (https://wideband.dev/v1).
+      # The provider ID is ours to choose; it does not pick the protocol -- the
+      # `api` adapter does. openai-completions is the /v1/chat/completions
+      # adapter used by most OpenAI-compatible servers. A custom entry must
+      # carry baseUrl and models[]. Unset model capabilities take openclaw's
+      # defaults (input ["text"], contextWindow 200000, maxTokens 8192).
+      models.providers.wideband = {
+        baseUrl = "https://wideband.dev/v1";
+        api = "openai-completions";
+        models = [
+          {
+            id = "deepseek-v4.1-flash";
+            name = "DeepSeek V4.1 Flash (Wideband)";
+          }
+        ];
+        # Key sits in openclaw's own local secret store (mutable state, seeded
+        # with `openclaw secrets store set WIDEBAND_API_KEY --value-file ...`).
+        # Referenced by source = "store" so both the gateway and the CLI paths
+        # resolve it; no secret value enters the Nix store or git.
+        apiKey = {
+          source = "store";
+          provider = "default";
+          id = "WIDEBAND_API_KEY";
         };
       };
 
