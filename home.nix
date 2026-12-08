@@ -51,6 +51,9 @@ in
     unstablePkgs.opencode
     # pi coding agent (nixpkgs attr pi-coding-agent, binary is `pi`).
     unstablePkgs.pi-coding-agent
+    # wl-copy/wl-paste: pi (and other TUIs) shell out to these for clipboard
+    # access on Wayland.
+    wl-clipboard
     unstablePkgs.zeroclaw
     # Herdr: TUI from the pinned v0.9.5 flake, desktop app + runtime (hc) from
     # unstable. The desktop app is a client of herdr-core; it doesn't use the TUI.
