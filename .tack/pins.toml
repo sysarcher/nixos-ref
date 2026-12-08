@@ -44,7 +44,7 @@ nixpkgs = "nixpkgs"
 url = "github:openclaw/nix-openclaw"
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/nixos-26.11"
+url = "github:NixOS/nixpkgs/release-26.11"
 
 [inputs.unstable]
 url = "github:NixOS/nixpkgs/nixos-unstable"
