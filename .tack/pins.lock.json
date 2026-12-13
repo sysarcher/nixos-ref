@@ -19,40 +19,40 @@
     "type": "github",
     "owner": "NousResearch",
     "repo": "hermes-agent",
-    "rev": "4da9081ca72c55b8ec3d1611f8c900427ddd3946",
-    "narHash": "sha256-CJTvujaLtlEW1BPA8ocHesZNSRjKAHF8TK7KfVBqFqU=",
-    "lastModified": 1796732932
+    "rev": "f4affc580d2df8a28cb18286d6f5abf7e00dcec9",
+    "narHash": "sha256-IB0L1BARTihFWWTICyGvAjWDvrM4T5eQrj/TwjgOHqg=",
+    "lastModified": 1797121421
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
-    "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
-    "lastModified": 1796531802
+    "rev": "3be7d9ff828ecc71ea5f1228ccaa235e59c510a0",
+    "narHash": "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU=",
+    "lastModified": 1797052598
   },
   "nix-openclaw": {
     "type": "github",
     "owner": "openclaw",
     "repo": "nix-openclaw",
-    "rev": "90af261b3b785e66c8855f48576fdedc8ec1d2e2",
-    "narHash": "sha256-7cB0Gv3dazOUUdHfAgy51F0I5RDXSZlP4JlwLK/Pbfc=",
-    "lastModified": 1796524259
+    "rev": "15e7e80e9c5527902fe1de6e54ed47b802c774a4",
+    "narHash": "sha256-Y/nXXBlaSpwrlFmkiIPeqWToNV7wlpnK/bQpFClOLjI=",
+    "lastModified": 1797044061
   },
   "nixpkgs": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "a27eab8ee1dcc5416c5f615f2d15b9b7aaace770",
-    "narHash": "sha256-NqweFAoGoPxB4KKTuN/MQ5bUmsCJSGEHs2raN/KoJzY=",
-    "lastModified": 1796738379
+    "rev": "9ba6b75a871b82c535a5fcd0f0d729f6c422cb76",
+    "narHash": "sha256-VXCm+xzaam/l6E2uTtyWZLVyOAWu4k1VRU+Ad0FUrhU=",
+    "lastModified": 1797122373
   },
   "unstable": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-    "lastModified": 1796087880
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+    "lastModified": 1796840808
   }
 }

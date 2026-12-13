@@ -1,5 +1,20 @@
 { config, pkgs, ... }:
 
+let
+  # tack calls the GitHub API for rev lookups and comparisons. Without a token
+  # it only gets 60 requests/hour and GraphQL comparisons fail outright, which
+  # makes `tack update` flaky and eventually fail mid-run. Reuse the token `gh`
+  # already stores in its keyring unless one is exported explicitly.
+  tack = pkgs.writeShellScriptBin "tack" ''
+    if [ -z "''${GITHUB_TOKEN:-}" ] && [ -z "''${GH_TOKEN:-}" ]; then
+      if command -v gh >/dev/null 2>&1; then
+        GH_TOKEN="$(gh auth token 2>/dev/null || true)"
+        export GH_TOKEN
+      fi
+    fi
+    exec ${pkgs.tack}/bin/tack "$@"
+  '';
+in
 {
   # Experimental Features
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -63,7 +78,10 @@
   programs.zsh.enable = true;
   # Pin management for the flake: `tack look` / `tack update` instead of
   # `nix flake update`. Inputs live in .tack/pins.toml at the repo root.
-  programs.tack.enable = true;
+  programs.tack = {
+    enable = true;
+    package = tack;
+  };
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = [ pkgs.gcc ];
 
