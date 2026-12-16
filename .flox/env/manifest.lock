@@ -26,28 +26,27 @@
     {
       "attr_path": "codex",
       "broken": false,
-      "derivation": "/nix/store/1nxl7f3asning5ha2ihcgp2my6x3clmk-codex-0.172.0.drv",
+      "derivation": "/nix/store/swv35gx6vz6ax4x0rfijmqb095w084xx-codex-0.175.0.drv",
       "description": "Lightweight coding agent that runs in your terminal",
       "install_id": "codex",
       "license": "Apache-2.0",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "name": "codex-0.172.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+      "name": "codex-0.175.0",
       "pname": "codex",
-      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "rev_count": 1133805,
-      "rev_date": "2026-12-01T01:18:00Z",
-      "scrape_date": "2026-12-03T06:43:40.102947Z",
+      "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+      "rev_count": 1142255,
+      "rev_date": "2026-12-13T19:11:57Z",
+      "scrape_date": "2026-12-16T06:52:50.530427Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
-      "version": "0.172.0",
+      "version": "0.175.0",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/n4sbiqjcfq61y7jws8bq7k3bg4fmxcj8-codex-0.172.0"
+        "out": "/nix/store/is8nkqmranhv8d4sgd9k1il029dhiip3-codex-0.175.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -56,29 +55,28 @@
     {
       "attr_path": "gh",
       "broken": false,
-      "derivation": "/nix/store/maqazlylac05z4xmqbxbc3h0kgd4rmia-gh-2.106.0.drv",
+      "derivation": "/nix/store/rwv0pbqvcdpf7g2v6any1v5bqw672rhi-gh-2.107.0.drv",
       "description": "GitHub CLI tool",
       "install_id": "gh",
       "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "name": "gh-2.106.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+      "name": "gh-2.107.0",
       "pname": "gh",
-      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "rev_count": 1133805,
-      "rev_date": "2026-12-01T01:18:00Z",
-      "scrape_date": "2026-12-03T06:43:40.136209Z",
+      "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+      "rev_count": 1142255,
+      "rev_date": "2026-12-13T19:11:57Z",
+      "scrape_date": "2026-12-16T06:52:50.558366Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
-      "version": "2.106.0",
+      "version": "2.107.0",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "debug": "/nix/store/cfgszaagkazi1z1ygnppl11m5riwvvmx-gh-2.106.0-debug",
-        "out": "/nix/store/9rjcw2f0a8n3d8s0asswyfp47nn1yir3-gh-2.106.0"
+        "debug": "/nix/store/d5nmsxrq655m5mncg0if2j7k02i86kp4-gh-2.107.0-debug",
+        "out": "/nix/store/mw4jljp35mvnad71xrr9s7n9rq68x2bz-gh-2.107.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -87,28 +85,27 @@
     {
       "attr_path": "opencode",
       "broken": false,
-      "derivation": "/nix/store/z6x2g42syb0pxqgw7q7i2p89n9lvba8m-opencode-2.4.1.drv",
+      "derivation": "/nix/store/sjkhqdqp8zpcc0j3g8xwgz8vgv6v9ipm-opencode-2.5.0.drv",
       "description": "AI coding agent built for the terminal",
       "install_id": "opencode",
       "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "name": "opencode-2.4.1",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+      "name": "opencode-2.5.0",
       "pname": "opencode",
-      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-      "rev_count": 1133805,
-      "rev_date": "2026-12-01T01:18:00Z",
-      "scrape_date": "2026-12-03T06:43:40.278421Z",
+      "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+      "rev_count": 1142255,
+      "rev_date": "2026-12-13T19:11:57Z",
+      "scrape_date": "2026-12-16T06:52:50.713198Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
-      "version": "2.4.1",
+      "version": "2.5.0",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/cxypk2rw7gkmbpn9k6am2b0qzmh8mwxr-opencode-2.4.1"
+        "out": "/nix/store/pig2an8skmazay1qh111p9mdq6a3nnfr-opencode-2.5.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
