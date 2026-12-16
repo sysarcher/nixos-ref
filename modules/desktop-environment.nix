@@ -1,12 +1,12 @@
 { config, lib, pkgs, ... }:
 
 with lib;
-let cfg = config.desktop; 
+let cfg = config.desktop;
 in {
   options = {
     desktop.enable = mkEnableOption "Enable Desktop environment and filesystems";
   };
-  
+
   config = mkIf cfg.enable {
     # X11 windowing system
     services.xserver.enable = true;
@@ -41,7 +41,7 @@ in {
       fsType = "btrfs";
       options = [ "compress=zstd:3" "noatime" ];
     };
-    
+
     fileSystems."/data/disk2T" = mkIf (config.networking.hostName == "hp") {
       device = "/dev/disk/by-uuid/b02db420-4d64-4ac9-8140-13a9db5fd477";
       fsType = "ext4";

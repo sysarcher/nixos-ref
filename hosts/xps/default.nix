@@ -5,12 +5,12 @@
     ./hardware-configuration.nix
     ../../modules/system.nix
     ../../modules/desktop-environment.nix
-    ../../modules/virtualization.nix  # Uncomment if you want Docker/KVM on this host
+    ../../modules/virtualization.nix
   ];
 
   # Host-specific settings
   networking.hostName = "xps";
-  
+
   # Desktop environment for laptop
   desktop.enable = true;
 
@@ -34,7 +34,7 @@
     "vm.swappiness" = 100;  # prefer reclaiming into swap/zram
     "vm.page-cluster" = 0;  # single-page reads, zram-friendly
   };
-  
+
   # Laptop-specific settings can go here
   # Example: Power management for laptops
   # services.tlp.enable = true;

@@ -16,29 +16,23 @@
       inherit (inputs) nixpkgs unstable home-manager flox hermes nix-openclaw herdr;
       system = "x86_64-linux";
       hermesAgent = hermes.packages.${system}.default;
-    
+
       # Helper function to create a host configuration
       mkHost = hostname: nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit unstable flox; };
+        specialArgs = { inherit unstable; };
         modules = [
           # Flox
           # flox.nixosModules.flox
 
           # Host-specific configuration
           ./hosts/${hostname}
-        
-          # Allow unfree packages
-          ({ ... }: {
-            nixpkgs.config.allowUnfree = true;
-          })
+
+          # nixpkgs.config.allowUnfree is set in modules/system.nix.
 
           ({ ... }: {
             nix.settings.substituters = [
               "https://cache.flox.dev"
-            ];
-            nix.settings.trusted-public-keys = [
-              "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
             ];
            })
 
@@ -76,7 +70,7 @@
       # Define your hosts here
       hp = mkHost "hp";
       xps = mkHost "xps";
-      
+
       # Example: Add more hosts like this:
       # laptop = mkHost "laptop";
       # server = mkHost "server";

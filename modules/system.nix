@@ -91,7 +91,6 @@ in
     description = "taimoor";
     shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" ];
-    packages = with pkgs; [];
   };
 
   # Allow unfree packages
@@ -103,7 +102,7 @@ in
     dates = [ "weekly" ];
     options = "--delete-older-than 14d";
   };
-  
+
   nix.optimise = {
     automatic = true;
     dates = [ "monthly" ];
