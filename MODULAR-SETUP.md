@@ -8,6 +8,7 @@ This repository contains a modular NixOS configuration that can be easily adapte
 .
 ├── flake.nix                    # Main flake configuration with host definitions
 ├── home.nix                     # Home-manager configuration
+├── .tack/                       # Pin resolver: pins.toml + pins.lock.json
 ├── hosts/                       # Host-specific configurations
 │   ├── hp/                      # Desktop host
 │   │   ├── default.nix          # Host configuration
@@ -155,11 +156,15 @@ sudo nixos-rebuild switch --flake .#hp
 
 ## Troubleshooting
 
-### Flake Update
-If you need to update inputs:
+### Updating Inputs
+Inputs live in `.tack/pins.toml` and are resolved into
+`.tack/pins.lock.json` by tack, so `nix flake update` is intentionally a no-op
+here. Use:
 
 ```bash
-nix flake update
+tack look      # show upstream drift
+tack update    # advance the pins
+tack undo      # roll the pins back
 ```
 
 ### Check Configuration
