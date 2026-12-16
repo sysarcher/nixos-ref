@@ -26,7 +26,7 @@
 [inputs]
 
 [inputs.flox]
-url = "github:flox/flox/v1.21.0"
+url = "github:flox/flox/v1.21.1"
 
 [inputs.herdr]
 url = "github:herdrdev/herdr/v0.9.5"
