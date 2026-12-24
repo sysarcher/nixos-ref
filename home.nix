@@ -132,6 +132,15 @@ in
       key_env = "WIDEBAND_API_KEY";
     };
     environmentFiles = [ "/home/taimoor/.config/hermes/hermes.env" ];
+
+    # Notion's hosted MCP server (~66 tools: search, pages, data sources,
+    # calendar, meeting notes). auth = "oauth": the client registration and
+    # tokens live outside the store in ~/.hermes/mcp-tokens/notion*.json, so no
+    # secret is declared here. Re-login with `hermes mcp login notion`.
+    settings.mcp_servers.notion = {
+      url = "https://mcp.notion.com/mcp";
+      auth = "oauth";
+    };
   };
 
   # Declarative OpenClaw install (nix-openclaw, first-party flake).
